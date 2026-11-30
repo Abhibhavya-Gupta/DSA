@@ -9,25 +9,24 @@
  * }
  */
 class Solution {
-    public ListNode reverseList(ListNode head) {
-        if(head==null || head.next==null)
+
+    //easy soln => do it with 2 vars : curr and prev
+
+    public ListNode reverseList(ListNode node) {
+       if(node==null)
         {
-            return head;
+            return null;
         }
-      return revrec(head,head.next);
+       if(node.next==null)
+       {
+        return node;
+       }
+       ListNode newHead = reverseList(node.next);
+
+       node.next.next=node;
+       node.next=null;
+       //passing the new Head to prev calls
+       return newHead;
     }
-    public ListNode revrec(ListNode prev,ListNode curr)
-    {
-        if(curr.next==null)
-        {
-            curr.next=prev;
-            prev.next=null;
-            return curr;
-        }
-        
-        ListNode temp =revrec(prev.next,curr.next);
-        curr.next=prev;
-        prev.next=null;
-        return temp;
-    }
+    
 }
