@@ -5,13 +5,17 @@ class Solution {
         Arrays.fill(prime,true);
         prime[0]=false;
         prime[1]=false;
-        int p=2;
-        for(int i=p; i*i < n ; i++)
+
+        for(int i=2; i*i < n ; i++)
         {
-            for(int j=i*i; j<n; j+=i)
+            if(prime[i])
             {
-                prime[j]=false;
+                for(int j=i*i; j<n; j+=i)
+                {
+                    prime[j]=false;
+                }
             }
+            
         }
         int count=0;
         for(int i=0;i<n;i++)
@@ -21,3 +25,8 @@ class Solution {
         return count;
     }
 }
+//space = O(n)
+/*
+time 
+
+*/
