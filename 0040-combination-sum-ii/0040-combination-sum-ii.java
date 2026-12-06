@@ -22,7 +22,7 @@ class Solution {
         Integer prev=null;
         for(int i=index;i<cand.length;i++){
             
-            if(prev!=null &&prev==cand[i]) continue;
+            if(prev!=null &&prev==cand[i]) continue; //since we have sorted the elements and we don't want duplicate tuples(paths). If we start at say, i = 0, we get 1 and we traverse through 1, 2, and 5. We get 8. Then the first index is also 1 so we don't want this 1 to traverse the same path. We will skip this 1. 
             list.add(cand[i]);
 
             helper(cand,t-cand[i],list,i+1);
