@@ -1,4 +1,5 @@
 class Solution {
+    //In this way, we can solve the LeetCode 90 problem, that is, Subset 2, but we can also use the main approach for this problem, that is, the skip-it-or-take-it approach.
     public List<List<Integer>> subsets(int[] nums) {
         Arrays.sort(nums);
         List<List<Integer>> ans = new ArrayList<>();
@@ -7,7 +8,7 @@ class Solution {
     }
     void helper(List<List<Integer>> ans,List<Integer> l,int[] nums,int i)
     {
-        ans.add(new ArrayList<>(l));// [] [1] [1 2] [1 2 2] [2] [2 2]
+        ans.add(new ArrayList<>(l));//the time complexity for this problem is O(n.2^n), as copying each element from the current list to the answer list takes n time, or linear time. 
 
         int start=i;
         for(int ind=i;ind<nums.length;ind++)
