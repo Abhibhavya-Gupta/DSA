@@ -25,12 +25,17 @@ class Solution {
         
         grid2[r][c]=0;
 
+        //our version correctly explores the entire island before deciding whether it is a sub-island.
+        
         boolean right=dfs(grid1,grid2,r,c+1);
         boolean left=dfs(grid1,grid2,r,c-1);
         boolean up=dfs(grid1,grid2,r-1,c);
         boolean down=dfs(grid1,grid2,r+1,c);
+
+        //Earlier I was checking only right and down directions but the question tells us to check all four directions as an island can be dispersed or diverged in all four directions. So we have to check all four directions. 
         
         if(grid1[r][c]==0) return false;
+
         return right && left && up && down;
   
        
