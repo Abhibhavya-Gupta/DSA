@@ -1,4 +1,5 @@
 class Solution {
+    //technique : try open count and close count variables inside the recursive fn and manage those variables accordingly.
     public List<String> generateParenthesis(int n) {
         List<String> ans = new ArrayList<>();
         helper(n,0,0,ans,"");
