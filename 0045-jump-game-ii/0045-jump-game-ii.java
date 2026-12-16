@@ -21,15 +21,38 @@ class Solution {
         // return dp[n-1];
 
         //---bottom up approach---
-        dp[n-1]=0;
-        for(int i=n-2;i>=0;i--)
+
+        // dp[n-1]=0;
+        // for(int i=n-2;i>=0;i--)
+        // {
+        //     for(int j=1;j<=nums[i];j++)
+        //     {
+        //         if(i+j <= n-1 && dp[i+j]!=Integer.MAX_VALUE)
+        //         dp[i]=Math.min(dp[i], dp[i+j]+1);
+        //     }
+        // }
+        // return dp[0];
+
+
+        //Optimal Greedy solution - BFS without the queue.
+       
+        int jumps=0;
+        int farthest =0;
+        int currentEnd=0;
+
+        for(int i=0;i<n-1;i++)
         {
-            for(int j=1;j<=nums[i];j++)
+            
+            farthest=Math.max(farthest, i+nums[i]);//farthest we can jump from here
+            // if(farthest>=n-1) break; //check if we can reach the end 
+
+            if(currentEnd==i) // jo hum max jump kr skte the uska threshold yaa pr pura hua
             {
-                if(i+j <= n-1 && dp[i+j]!=Integer.MAX_VALUE)
-                dp[i]=Math.min(dp[i], dp[i+j]+1);
+                jumps++;
+                currentEnd=farthest;
             }
         }
-        return dp[0];
+        
+        return jumps;
     }
 }
