@@ -44,7 +44,7 @@ class Solution {
         {
             
             farthest=Math.max(farthest, i+nums[i]);//farthest we can jump from here
-            // if(farthest>=n-1) break; //check if we can reach the end 
+            if(farthest>=n-1) return jumps+1; //check if we can reach the end 
 
             if(currentEnd==i) // jo hum max jump kr skte the uska threshold yaa pr pura hua
             {
