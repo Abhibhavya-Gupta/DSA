@@ -12,6 +12,7 @@ class Solution {
             ans=Math.max(ans,dp[i]);
         }
         return ans;
+        //To make this algorithm in constant space, as Kadane's algorithm, we can just use an `int` variable instead of the whole DP array as we are only interested in the current state or the max subarray sum till now. 
     }
 }
 
