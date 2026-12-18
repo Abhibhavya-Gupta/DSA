@@ -1,28 +1,40 @@
 class Solution {
     //technique : try open count and close count variables inside the recursive fn and manage those variables accordingly.
+    Map<String, List<String>> dp;
     public List<String> generateParenthesis(int n) {
-        List<String> ans = new ArrayList<>();
-        helper(n,0,0,ans,"");
-        return ans;
+      dp= new HashMap<>();
+      return helper(n,0,0); 
     }
-    public void helper(int n,int open,int close,List<String> ans,String p)
+    public List<String> helper(int n,int open,int close)
     {
+        String key = open + "," + close;
+
+        if(dp.containsKey(key))
+        {
+            return dp.get(key);
+        }
+
+        List<String> ans = new ArrayList<>();
+
         if(open==n && close==n)
         {
-            ans.add(p);
-            return;
+            ans.add("");
+            return ans;
         }
-        if(open>close && open<n)
+        
+        if(open<n)
         {
-            helper(n,open+1,close,ans,p+"(");
-            helper(n,open,close+1,ans,p+")");
+            for(String s : helper(n,open+1,close))
+                ans.add( "(" + s);
+            
         }
-        else if(open>close && open==n)
-        {
-            helper(n,open,close+1,ans,p+")");
+        if(close<open){
+            for(String s : helper(n,open,close+1))
+                ans.add( ")" + s);
+            
         }
-        else helper(n,open+1,close,ans,p+"(");
-
+        dp.put(key,ans);
+        return ans;
 
     }
 }
