@@ -21,5 +21,6 @@ class Solution {
         // //time = Theta(n logn)
 
         return (int) Math.sqrt(n);
+         //This formula works because perfect squares have an odd number of divisors (i.e., even presses After all bulbs are on) therefore, they always remain on. 
     }
 }
