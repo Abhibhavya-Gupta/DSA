@@ -3,10 +3,10 @@ class Solution {
         //A graph is bipartite if and only if there exists no odd-length cycle in the graph. 
         int n=graph.length;
         int vis[] = new int[n];
-        int depth[] = new int[n];
+        int depth[] = new int[n]; // we are using the depth array for finding lenth of cycle because if we count through length variable through every recursion call(i.e len++), then the odds are we might end up getting far more length than the actual length of the cycle. 
         for(int i=0;i<n;i++)
         {
-            if(vis[i]!=2)
+            if(vis[i]==0)
             {
                 if(!isBip(i,graph,vis,-1,depth)) return false;
             }
